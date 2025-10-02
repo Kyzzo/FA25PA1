@@ -29,16 +29,57 @@ public:
     int size() const { return count; }
 
     // TODO: Append new node at tail (maintain circular link)
-    void append(const T& value);
+    void append(const T& value) {
+        Node<T>* newNode = new Node<T>(value);
+        if (empty()) {
+            head = newNode;
+            tail = newNode;
+            tail->next = head;
+        } else {
+            tail->next = newNode;
+            tail = tail->next;
+            tail->next = head;
+        }
+        count++;
+    }
 
     // TODO: Return reference to head’s data
-    T& front();
+    T& front() {
+        if (empty()) {
+            cout<<"The list is empty."<<endl;
+            return nullptr;
+        }
+        return head->data;
+    }
 
     // TODO: Update head’s data
-    void set_front(const T& value);
+    void set_front(const T& value) {
+        if (empty()) {
+            //should I append if empty? or do below implementatotion?
+            cout<<"The list is empty."<<endl;
+            return;
+        }
+        head->data = value;
+    }
 
     // TODO: Remove head node safely
-    void pop_front();
+    void pop_front() {
+        if (empty()) {
+            cout<<"The list is empty."<<endl;
+            return;
+        }
+        if (head == tail) {
+            delete head;
+            head = nullptr;
+            tail = nullptr;
+        } else {
+            Node<T>* temp = head;
+            head = head->next;
+            tail->next = head;
+            delete temp;
+        }
+        count--;
+    }
 
     // TODO: Advance head and tail one step (rotate)
     void rotate();
