@@ -82,7 +82,17 @@ public:
     }
 
     // TODO: Advance head and tail one step (rotate)
-    void rotate();
+    void rotate() {
+        if (empty()) {
+            cout<<"The list is empty."<<endl;
+            return;
+        } else if (head == tail) {
+            cout<<"The list only has one element."<<endl;
+            return;
+        }
+        head = head->next;
+        tail = tail->next;
+    }
 
     // TODO: Clear all nodes
     void clear();
