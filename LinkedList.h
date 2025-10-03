@@ -130,7 +130,25 @@ public:
     void splitIntoTwo(LinkedList<T>& first, LinkedList<T>& second);
 
     // TODO: Merge another circular list into this one
-    void mergeWith(LinkedList<T>& other);
+    void mergeWith(LinkedList<T>& other) {
+        if (other.empty()) {
+            cout<<"The other list is empty."<<endl;
+            return;
+        } if (empty()) {
+            head = other.head;
+            tail = other.tail;
+            count = other.count;
+            return;
+        } else {
+            tail->next = other.head;
+            tail = other.tail;
+            tail->next = head;
+            count += other.count;
+        }
+        other.head = nullptr;
+        other.tail = nullptr;
+        other.count = 0;
+    }
 };
 
 #endif
