@@ -95,10 +95,36 @@ public:
     }
 
     // TODO: Clear all nodes
-    void clear();
+    void clear() {
+        if (empty()) {
+            return;
+        }
+        tail->next = nullptr;
+        Node<T>* temp = head;
+        while (temp != tail) {
+            Node<T>* temp2 = temp;
+            temp = temp->next;
+            delete temp2;
+        }
+        delete temp;
+        head = nullptr;
+        tail = nullptr;
+        count = 0;
+    }
 
     // TODO: Display list once around (stop at head again)
-    void display() const;
+    void display() const {
+        if (empty()) {
+            cout<<"The list is empty."<<endl;
+            return;
+        }
+        Node<T>* temp = head;
+        do {
+            cout<<temp->data<<" ";
+            temp = temp->next;
+        } while (temp != head);
+        cout<<endl;
+    }
 
     // TODO: Split into two circular lists
     void splitIntoTwo(LinkedList<T>& first, LinkedList<T>& second);
