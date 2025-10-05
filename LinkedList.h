@@ -127,7 +127,47 @@ public:
     }
 
     // TODO: Split into two circular lists
-    void splitIntoTwo(LinkedList<T>& first, LinkedList<T>& second);
+    void splitIntoTwo(LinkedList<T>& first, LinkedList<T>& second) {
+        if (empty()) {
+            cout<<"The list is empty."<<endl;
+            return;
+        }
+        int n = size();
+        Node<T>* temp = head;
+        first.head = temp;
+        first.tail = temp;
+        first.count = 1;
+        first.tail->next = first.head;
+        n--;
+        second.head = nullptr;
+        second.tail = nullptr;
+        second.count = 0;
+        if (n != 0) {
+            for (int i = 0; i < n/2; i++) {
+                temp = temp->next;
+                first.tail->next = temp;
+                first.tail = first.tail->next;
+                first.tail->next = first.head;
+                first.count = first.count + 1;
+            }
+            n -= n/2;
+            for (int i = 0; i < n; i++) {
+                temp = temp->next;
+                if (i == 0) {
+                    second.head = temp;
+                    second.tail = temp;
+                    second.tail->next = second.head;
+                    second.count = second.count + 1;
+                } else {
+                    second.tail->next = temp;
+                    second.tail = second.tail->next;
+                    second.tail->next = second.head;
+                    second.count = second.count + 1;
+                }
+            }
+        }
+    }
+
 
     // TODO: Merge another circular list into this one
     void mergeWith(LinkedList<T>& other) {
