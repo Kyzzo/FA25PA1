@@ -174,6 +174,25 @@ public:
             second.tail->next = second.head;
         }
     }
+    void togglePause(int n) {
+        if (empty()) {
+            return;
+        }
+        Node<T>* temp = head;
+        bool found = false;
+        for (int i = 0; i < count; i++) {
+            if (temp->data.id == n) {
+                temp->data.paused = true;
+                cout<<"Paused("<<temp->data.name<<")"<<endl;
+                found = true;
+                break;
+            }
+            temp = temp->next;
+        }
+        if (!found) {
+            cout<<"Did not find id."<<endl;
+        }
+    }
 
 
     // TODO: Merge another circular list into this one

@@ -29,7 +29,8 @@ void addRobot(LinkedList<Robot>& ring) {
     string name; int battery;
     cout << "Robot name: "; cin >> name;
     cout << "Battery: "; cin >> battery;
-    ring.append(Robot(nextId++, name, battery, quantum));
+    ring.append(Robot(nextId, name, battery, quantum));
+    nextId++;
     score += 2;
 }
 
@@ -67,6 +68,10 @@ void runNTurns(LinkedList<Robot>& ring) {
 }
 
 void pauseResume(LinkedList<Robot>& ring ) {
+    int id;
+    cout<<"Enter id: ";
+    cin >> id;
+    ring.togglePause(id);
     Robot& robot = ring.front();
     robot.paused = !robot.paused;
 }
@@ -75,7 +80,7 @@ void showRing(LinkedList<Robot>& ring) {
     ring.display();
 }
 
-void splitRing(LinkedList<Robot>& ring) {
+LinkedList<Robot> splitRing(LinkedList<Robot>& ring) {
     cout << "First half:" << endl;
     LinkedList<Robot> ring2;
     ring.splitIntoTwo(ring, ring2);
@@ -83,10 +88,13 @@ void splitRing(LinkedList<Robot>& ring) {
     cout <<  endl;
     cout <<  "Second half:" << endl;
     ring2.display();
+    return ring2;
 }
 
-void mergeRings(LinkedList<Robot>&) {
+void mergeRings(LinkedList<Robot>& ring, LinkedList<Robot>& ring2) {
     cout << "(TODO) implement mergeWith before this works.\n";
+    ring.mergeWith( ring2);
+    ring.display();
 }
 
 void statsReport(LinkedList<Robot>& ring) {
@@ -104,6 +112,7 @@ void statsReport(LinkedList<Robot>& ring) {
 // ---------------- Main ----------------
 int main() {
     LinkedList<Robot> ring;
+    LinkedList<Robot> ring2;
 
     unordered_map<int, function<void()>> cmd;
     cmd[1] = [&]{ addRobot(ring); };
@@ -111,8 +120,8 @@ int main() {
     cmd[3] = [&]{ runNTurns(ring); };
     cmd[4] = [&]{ pauseResume(ring); };
     cmd[5] = [&]{ showRing(ring); };
-    cmd[6] = [&]{ splitRing(ring); };
-    cmd[7] = [&]{ mergeRings(ring); };
+    cmd[6] = [&]{ ring2 = splitRing(ring); };
+    cmd[7] = [&]{ mergeRings(ring, ring2); };
     cmd[8] = [&]{ statsReport(ring); };
 
     while (true) {
