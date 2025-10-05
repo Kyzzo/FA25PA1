@@ -38,5 +38,20 @@ Was able to test by adding robots and calling display, and recieved the proper o
 ---
 
 ## Entry 3
-(same structure)
+**What I tried:**  
+Implementing the split into two
+
+**What broke:**  
+List not properly split with all elements and only showed one node each
+
+**Why it happened:**  
+Immediately assigned tail->next to head and used logic of assigning tail->next to the next node to be added, so I was just changing the same node. Additionally, after I fixed this problem both split lists
+were displaying the same list as I had iterated the temp pointer to next after closing the list, which resulted in recopying that split list.
+
+**Fix:**  
+To fix this I fist had to move the pointing of tail->next to head outside of the loops so that it wouldn't be changing the same node. Then I had to iterate temp to next and then close the list after so that temp did not get cut off inside the now closed list.
+
+**Proof it works:**  
+Was able to test by adding robots and calling split list which properly split the list in two.
+---
 

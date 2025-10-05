@@ -137,10 +137,10 @@ public:
         }
         int n = size();
         Node<T>* temp = head;
+        Node<T>* temp2 = head;
         first.head = temp;
         first.tail = temp;
         first.count = 1;
-        first.tail->next = first.head;
         n--;
         second.head = nullptr;
         second.tail = nullptr;
@@ -148,26 +148,31 @@ public:
         if (n != 0) {
             for (int i = 0; i < n/2; i++) {
                 temp = temp->next;
+                temp2 = temp2->next;
                 first.tail->next = temp;
-                first.tail = first.tail->next;
-                first.tail->next = first.head;
+                first.tail = temp;
                 first.count = first.count + 1;
             }
+            //changed iteration to temp going to temp next BEFORE closing loop otherwise it wouldn't properly split (took too long to figure out)
+            temp = temp->next;
+            first.tail->next = first.head;
             n -= n/2;
             for (int i = 0; i < n; i++) {
-                temp = temp->next;
                 if (i == 0) {
                     second.head = temp;
                     second.tail = temp;
-                    second.tail->next = second.head;
                     second.count = second.count + 1;
                 } else {
+                    temp = temp->next;
                     second.tail->next = temp;
-                    second.tail = second.tail->next;
-                    second.tail->next = second.head;
+                    second.tail = temp;
                     second.count = second.count + 1;
                 }
             }
+            second.tail->next = second.head;
+        } else {
+            first.tail->next = first.head;
+            second.tail->next = second.head;
         }
     }
 
