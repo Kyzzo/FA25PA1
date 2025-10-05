@@ -22,6 +22,7 @@ private:
     Node<T>* tail;
     int count;
 
+
 public:
     LinkedList() : head(nullptr), tail(nullptr), count(0) {}
 
@@ -137,7 +138,6 @@ public:
         }
         int n = size();
         Node<T>* temp = head;
-        Node<T>* temp2 = head;
         first.head = temp;
         first.tail = temp;
         first.count = 1;
@@ -148,7 +148,6 @@ public:
         if (n != 0) {
             for (int i = 0; i < n/2; i++) {
                 temp = temp->next;
-                temp2 = temp2->next;
                 first.tail->next = temp;
                 first.tail = temp;
                 first.count = first.count + 1;

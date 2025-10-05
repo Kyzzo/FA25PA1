@@ -20,6 +20,7 @@ struct Robot {
 static int nextId = 1;
 static int score  = 0;
 static int quantum = 1;
+static int turns = 0;
 
 // ---------------- Menu Actions ----------------
 void addRobot(LinkedList<Robot>& ring) {
@@ -53,8 +54,7 @@ void runOneTurn(LinkedList<Robot>& ring) {
         ring.rotate();
     }
     score +=1;
-
-
+    turns += 1;
 }
 
 void runNTurns(LinkedList<Robot>& ring) {
@@ -89,8 +89,16 @@ void mergeRings(LinkedList<Robot>&) {
     cout << "(TODO) implement mergeWith before this works.\n";
 }
 
-void statsReport(LinkedList<Robot>&) {
-    cout << "(TODO) stats report not implemented yet.\n";
+void statsReport(LinkedList<Robot>& ring) {
+    cout << "Robots remaining: "<< ring.size() << endl;
+    int sum = 0;
+    for (int i = 0; i < ring.size(); i++) {
+        sum += ring.front().battery;
+        ring.rotate();
+    }
+    sum = sum / ring.size();
+    cout << "Average battery: "<< sum << endl;
+    cout << "Total turns taken: "<< turns << endl;
 }
 
 // ---------------- Main ----------------
