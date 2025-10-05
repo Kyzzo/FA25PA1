@@ -46,8 +46,7 @@ public:
     // TODO: Return reference to head’s data
     T& front() {
         if (empty()) {
-            cout<<"The list is empty."<<endl;
-            return nullptr;
+            throw runtime_error("List is empty");
         }
         return head->data;
     }

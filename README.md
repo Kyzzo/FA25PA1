@@ -14,6 +14,11 @@
 - [ ] Merge
 - [ ] Run turns
 
+## Design choices
+- Chose to rotate robot and skip in the case that it is paused
+- Was unsure whether removal should be seperate from a valid turn as the robot still completes a task, so I add the 3 points for removal and 1 for turn.
+- 
+
 ## How the Circular List Works
 Explain how the circular link (`tail->next == head`) is maintained.
 

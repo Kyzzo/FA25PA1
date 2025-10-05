@@ -25,15 +25,36 @@ static int quantum = 1;
 void addRobot(LinkedList<Robot>& ring) {
     cout << "(TODO) implement append before this works.\n";
     // Example call once append is ready:
-    // string name; int battery;
-    // cout << "Robot name: "; cin >> name;
-    // cout << "Battery: "; cin >> battery;
-    // ring.append(Robot(nextId++, name, battery, quantum));
-    // score += 2;
+    string name; int battery;
+    cout << "Robot name: "; cin >> name;
+    cout << "Battery: "; cin >> battery;
+    ring.append(Robot(nextId++, name, battery, quantum));
+    score += 2;
 }
 
-void runOneTurn(LinkedList<Robot>&) {
-    cout << "(TODO) runOneTurn not implemented yet.\n";
+void runOneTurn(LinkedList<Robot>& ring) {
+    if (ring.empty()) {
+        cout<<"The ring is empty."<<endl;
+        return;
+    }
+    Robot& robot = ring.front();
+    if (robot.paused) {
+        cout<<"Robot paused, rotating and skipping turn"<<endl;
+        ring.rotate();
+        return;
+    }
+    robot.battery -= robot.drain;
+    cout<<robot.name<<" completed a task. Battery now "<<robot.battery<<"."<<endl;
+    if (robot.battery <= 0) {
+        cout<<robot.name<<" returned to dock."<<endl;
+        ring.pop_front();
+        score += 3;
+    } else {
+        ring.rotate();
+    }
+    score +=1;
+
+
 }
 
 void runNTurns(LinkedList<Robot>&) {
