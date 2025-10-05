@@ -118,11 +118,15 @@ public:
             return;
         }
         Node<T>* temp = head;
+        cout<<"[";
         do {
-            cout<<temp->data<<" ";
+            cout<<"Robot(" << temp->data.name <<", Battery=" << temp->data.battery << ")";
             temp = temp->next;
+            if (temp != head) {
+                cout<<" -> ";
+            }
         } while (temp != head);
-        cout<<endl;
+        cout << "] (circular)" << endl;
     }
 
     // TODO: Split into two circular lists

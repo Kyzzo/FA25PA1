@@ -57,17 +57,22 @@ void runOneTurn(LinkedList<Robot>& ring) {
 
 }
 
-void runNTurns(LinkedList<Robot>&) {
-    cout << "(TODO) runNTurns not implemented yet.\n";
+void runNTurns(LinkedList<Robot>& ring) {
+    int x;
+    cout<<"Enter n for turns: ";
+    cin >> x;
+    for (int i = 0; i < x; i++) {
+        runOneTurn(ring);
+    }
 }
 
-void pauseResume(LinkedList<Robot>&) {
-    cout << "(TODO) pause/resume not implemented yet.\n";
+void pauseResume(LinkedList<Robot>& ring ) {
+    Robot& robot = ring.front();
+    robot.paused = !robot.paused;
 }
 
-void showRing(LinkedList<Robot>&) {
-    cout << "(TODO) implement display before this works.\n";
-    // Example: ring.display();
+void showRing(LinkedList<Robot>& ring) {
+    ring.display();
 }
 
 void splitRing(LinkedList<Robot>&) {

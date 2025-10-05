@@ -21,8 +21,20 @@ The list only has one element. (able to call front method now)
 ---
 
 ## Entry 2
-(same structure)
+**What I tried:**  
+Implementing the display ring
 
+**What broke:**  
+Could not display ring due to improper implementation of display function
+
+**Why it happened:**  
+Display function written for displaying primitive data
+
+**Fix:**  
+Had to add calls to the primitive data within the robot object as it is the object that is stored in node data
+
+**Proof it works:**  
+Was able to test by adding robots and calling display, and recieved the proper output.
 ---
 
 ## Entry 3
